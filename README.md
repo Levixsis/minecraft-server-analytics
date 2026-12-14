@@ -1,20 +1,41 @@
 # Minecraft Server Analytics
 
-Turn Minecraft Java server logs into a daily activity dashboard. See when the most players were online together, compare player-hours across days and inspect tick performance if you have a separate metrics export.
+[Explore the simulated monitor](https://levixsis.github.io/minecraft-server-analytics/) or run the read-only collector on your Minecraft Java host. See when the most players were online together, compare player-hours across days and inspect tick performance if you have a separate metrics export.
 
 [Download the dashboard](https://github.com/Levixsis/minecraft-server-analytics/archive/refs/heads/main.zip) · [Example CSV](example.csv) · [MIT license](LICENSE)
 
-![Dashboard with fictional player and tick data](preview.png)
+![Server monitor showing synthetic samples](monitor-preview.png)
+
+## Live monitor
+
+Install Python 3.12 and run these commands inside the extracted folder on the Minecraft host. A virtual environment is recommended.
+
+```sh
+python -m pip install -r requirements.txt
+python monitor.py
+```
+
+Open [the local dashboard](http://127.0.0.1:8765/) on that machine. Ctrl+C stops the process. The service binds to loopback only, has no login and is intended for a trusted local machine. Keep it off the public internet.
+
+- Samples run every five seconds. The collector keeps one hour in memory. Pause freezes the view while collection continues.
+- CPU and RAM show total host usage. Disk shows usage of the volume containing the current folder. Use `--disk /path/to/world` to choose another volume.
+- Player count, slots and ping come from Java server status on 127.0.0.1 port 25565. Use `--port 25566` for another local port. An unavailable status can mean the server is down, status replies are disabled or the port is wrong.
+- For optional tick data, pass `--ticks /path/to/ticks.json`. Your own exporter must refresh a JSON file such as `{"tps":19.9,"mspt":22.4}` at least every 30 seconds. Missing or stale values appear as gaps. Tick time uses 50 ms as the meter scale.
+- The GitHub Pages site and directly opened HTML use simulated monitor data. They cannot see your local collector.
+
+## Player analytics
+
+![Historical CSV charts](preview.png)
 
 ## Try the dashboard in one minute
 
-[Open the live demo](https://levixsis.github.io/minecraft-server-analytics/), choose **7 days** and find the busiest day by hours played. Then switch to **Peak online**. Did the same day have the most people online together?
+[Open the player analytics demo](https://levixsis.github.io/minecraft-server-analytics/analytics.html), choose **7 days** and find the busiest day by hours played. Then switch to **Peak online**. Did the same day have the most people online together?
 
 [Share feedback on GitHub](https://github.com/Levixsis/minecraft-server-analytics/issues/new?title=Dashboard+feedback+%E2%80%94+&body=Please+use+synthetic+examples+only.+This+report+is+public.+Omit+server+logs%2C+player+names%2C+IPs+and+private+files.%0A%0A-+Browser+and+device%0A-+What+I+tried+%28demo%2C+CSV+or+converter%29%0A-+What+I+expected%0A-+What+happened%0A-+One+thing+I+would+change%0A). Tell us where you got stuck or what you would change. Reports are public. Use the demo or invented examples and leave out real logs, player names and server addresses.
 
 ## Try it locally
 
-1. Download and extract the ZIP. Keep the files together and open `index.html` in a modern browser.
+1. Download and extract the ZIP. Keep the files together and open `analytics.html` in a modern browser.
 2. Explore the generated demo. Switch between 7, 14 and 30 days. Hover, tap or focus a bar to read the value.
 3. Choose **Import CSV** to load your own daily totals. **Export range** saves the selected days.
 
@@ -56,6 +77,6 @@ date,players,hours,peak,tps,mspt
 
 ## Development
 
-Run `node --test metrics.test.js` with Node.js 20+ and `python -B -m unittest` for the converter. Contributions with small synthetic log examples are welcome. Never paste real player logs into public issues.
+Install the monitor dependencies first. Run `node --test metrics.test.js` with Node.js 20+ and `python -B -m unittest` for the converter. Contributions with small synthetic log examples are welcome. Never paste real player logs into public issues.
 
 Independent community project. No affiliation with Mojang or Microsoft.

@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Minecraft Server Analytics</title><link rel="stylesheet" href="style.css">
-<script defer src="metrics.js"></script><script defer src="app.js"></script></head>
+<html lang="en" data-mode="demo"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Server monitor · Minecraft Server Analytics</title>
+<link rel="stylesheet" href="monitor.css"><script defer src="monitor.js"></script></head>
 <body><main>
-<header><div class="brand"><svg width="38" height="42" viewBox="0 0 38 42" aria-hidden="true"><path fill="#9cf9cd" d="M1 11 19 1 37 11 19 21Z"/><path fill="#48dc9e" d="M1 14 18 24V41L1 31Z"/><path fill="#258267" d="M37 14 21 24V41L37 31Z"/></svg> Server Analytics</div>
-<div class="actions"><button id="reset">Load demo</button><button id="import">↑ &nbsp; Import CSV</button><input id="file" type="file" accept=".csv,text/csv" hidden></div></header>
-<p id="error" role="alert"></p>
-<div class="line"><div><div class="tag" id="source"></div><h1>Server overview</h1><div id="dates"></div></div>
-<div id="range" class="actions" aria-label="Date range"><button data-days="7">7 days</button><button data-days="14">14 days</button><button data-days="30">30 days</button></div></div>
-<section id="cards" aria-label="Summary"></section>
-<div class="charts"><article><div class="line"><h2>Player activity</h2><select aria-label="Activity metric" id="activity"><option value="hours">Hours played</option><option value="players">Daily players</option><option value="peak">Peak online</option></select></div><div id="chart"></div></article>
-<article><div class="line"><h2>Performance</h2><select aria-label="Performance metric" id="metric"><option value="mspt">Tick time</option><option value="tps">TPS</option></select></div><div id="perf"></div></article></div>
-<article><div class="line"><h2>Daily records</h2><button id="export">↓ &nbsp; Export range</button></div>
-<div class="scroll"><table><thead><tr><th>Date</th><th>Players</th><th>Hours played</th><th>Peak online</th><th>TPS</th><th>Tick time (ms)</th></tr></thead><tbody></tbody></table></div></article>
-<aside><strong>Try a one-minute test</strong><p>Load the demo, select 7 days and find the busiest day by hours played. Was anything confusing?</p><a href="https://github.com/Levixsis/minecraft-server-analytics/issues/new?title=Dashboard+feedback+%E2%80%94+&amp;body=Please+use+synthetic+examples+only.+This+report+is+public.+Omit+server+logs%2C+player+names%2C+IPs+and+private+files.%0A%0A-+Browser+and+device%0A-+What+I+tried+%28demo%2C+CSV+or+converter%29%0A-+What+I+expected%0A-+What+happened%0A-+One+thing+I+would+change%0A" target="_blank" rel="noopener noreferrer">Share feedback on GitHub ↗</a><small>Public issue · Leave out logs, player names and server addresses.</small></aside>
-<details><summary>How to import server data</summary><p>Choose an unquoted CSV with one row per day and this header</p><code>date,players,hours,peak,tps,mspt</code><p>Use YYYY-MM-DD dates, daily distinct players, total player-hours, maximum concurrent players and daily averages for TPS and milliseconds per tick. Omit both performance columns if unavailable. Missing days are excluded from averages. Export the demo for a template.</p></details>
-<footer>Minecraft Server Analytics &nbsp; / &nbsp; Local processing only · No uploads</footer>
+<header><div class="brand"><svg width="32" height="36" viewBox="0 0 38 42" aria-hidden="true"><path fill="#d6fc99" d="M1 11 19 1 37 11 19 21Z"/><path fill="#9ad56d" d="M1 14 18 24V41L1 31Z"/><path fill="#568e5d" d="M37 14 21 24V41L37 31Z"/></svg>Server Analytics</div>
+<nav><a aria-current="page" href="index.html">Monitor</a><a href="analytics.html">Player analytics</a></nav>
+<a class="repo" href="https://github.com/Levixsis/minecraft-server-analytics#live-monitor">Setup guide ↗</a></header>
+<section class="hero"><span id="mode">MINECRAFT JAVA</span><h1 id="name">Server monitor</h1>
+<div id="status" role="status">Loading samples…</div></section>
+<div class="toolbar"><h2>Server health</h2><div id="clock"></div><button id="pause">Pause</button></div>
+<section id="tiles" aria-label="Current metrics"></section>
+<div class="toolbar"><h2>Metric history</h2><div id="ranges"><button data-min="5">5 min</button><button data-min="15">15 min</button><button data-min="60">1 hour</button></div></div>
+<div id="plots"></div>
+<footer><span id="info"></span><a href="https://github.com/Levixsis/minecraft-server-analytics/issues/new">Send feedback ↗</a></footer>
 </main></body></html>
