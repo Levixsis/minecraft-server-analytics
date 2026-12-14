@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Minecraft Server Analytics</title><link rel="stylesheet" href="style.css">
+<script defer src="metrics.js"></script><script defer src="app.js"></script></head>
+<body><main>
+<header><div class="brand"><svg width="38" height="42" viewBox="0 0 38 42" aria-hidden="true"><path fill="#9cf9cd" d="M1 11 19 1 37 11 19 21Z"/><path fill="#48dc9e" d="M1 14 18 24V41L1 31Z"/><path fill="#258267" d="M37 14 21 24V41L37 31Z"/></svg> Server Analytics</div>
+<div class="actions"><button id="reset">Load demo</button><button id="import">↑ &nbsp; Import CSV</button><input id="file" type="file" accept=".csv,text/csv" hidden></div></header>
+<p id="error" role="alert"></p>
+<div class="line"><div><div class="tag" id="source"></div><h1>Server overview</h1><div id="dates"></div></div>
+<div id="range" class="actions" aria-label="Date range"><button data-days="7">7 days</button><button data-days="14">14 days</button><button data-days="30">30 days</button></div></div>
+<section id="cards" aria-label="Summary"></section>
+<div class="charts"><article><div class="line"><h2>Player activity</h2><select aria-label="Activity metric" id="activity"><option value="hours">Hours played</option><option value="players">Daily players</option><option value="peak">Peak online</option></select></div><div id="chart"></div></article>
+<article><div class="line"><h2>Performance</h2><select aria-label="Performance metric" id="metric"><option value="mspt">Tick time</option><option value="tps">TPS</option></select></div><div id="perf"></div></article></div>
+<article><div class="line"><h2>Daily records</h2><button id="export">↓ &nbsp; Export range</button></div>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Players</th><th>Hours played</th><th>Peak online</th><th>TPS</th><th>Tick time (ms)</th></tr></thead><tbody></tbody></table></div></article>
+<details><summary>How to import server data</summary><p>Choose an unquoted CSV with one row per day and this header</p><code>date,players,hours,peak,tps,mspt</code><p>Use YYYY-MM-DD dates, daily distinct players, total player-hours, maximum concurrent players and daily averages for TPS and milliseconds per tick. Omit both performance columns if unavailable. Missing days are excluded from averages. Export the demo for a template.</p></details>
+<footer>Minecraft Server Analytics &nbsp; / &nbsp; Local processing only · No uploads</footer>
+</main></body></html>

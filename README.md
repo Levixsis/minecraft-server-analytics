@@ -1,0 +1,55 @@
+# Minecraft Server Analytics
+
+Turn Minecraft Java server logs into a daily activity dashboard. See when the most players were online together, compare player-hours across days and inspect tick performance if you have a separate metrics export.
+
+[Download the dashboard](https://github.com/Levixsis/minecraft-server-analytics/archive/refs/heads/main.zip) · [Example CSV](example.csv) · [MIT license](LICENSE)
+
+![Dashboard with fictional player and tick data](preview.png)
+
+## Try it locally
+
+1. Download and extract the ZIP. Keep the files together and open `index.html` in a modern browser.
+2. Explore the generated demo. Switch between 7, 14 and 30 days. Hover, tap or focus a bar to read the value.
+3. Choose **Import CSV** to load your own daily totals. **Export range** saves the selected days.
+
+The page works offline. It reads the file into memory and makes no network requests for data. Reloading restores the demo. Keep real logs and reports outside the repository.
+
+## Convert Java Edition logs
+
+With Python 3.10+ and no extra packages, run this from the extracted directory. Replace the example path with a folder containing archived logs from one server.
+
+```sh
+python logs_to_csv.py "/path/to/server/logs" > daily.csv
+```
+
+Use a new output filename to avoid overwriting an existing report. In Windows PowerShell 5.1 use `python logs_to_csv.py "C:\server\logs" | Set-Content -Encoding utf8 daily.csv`. Import the resulting file into the dashboard.
+
+The converter reads dated files such as `2026-11-02-1.log.gz` and `2026-11-03.log`. It expects lines like these.
+
+```text
+[15:30:00] [Server thread/INFO]: Alex joined the game
+[16:45:00] [Server thread/INFO]: Alex left the game
+```
+
+It pairs events by player name, closes sessions at a server stop and splits playtime at local midnight. Only aggregate values go into the CSV. Use a consistent server clock. Missing events, restarts, daylight saving changes and custom log formats can affect counts. Unmatched events and sessions longer than 24 hours are skipped with a warning. Undated latest.log and days with no completed activity are omitted. TPS and tick time require a separate source.
+
+## CSV format
+
+Use an unquoted UTF-8 CSV up to 2 MB. Include one row per day. Use the first four columns alone or include both performance columns.
+
+```csv
+date,players,hours,peak,tps,mspt
+2026-11-02,38,77.5,12,19.98,29.4
+2026-11-03,41,95.2,15,20,32.8
+```
+
+- **players** counts distinct players active that day. The summary averages daily counts. A returning player can appear on multiple days.
+- **hours** sums playtime across all players. **peak** is the highest simultaneous count.
+- **tps** and **mspt** are daily mean ticks per second and milliseconds per tick. The TPS card weights each recorded day equally.
+- Windows end on the newest date in the file. Missing dates leave gaps and do not count toward averages. Charts scale independently.
+
+## Development
+
+Run `node --test metrics.test.js` with Node.js 20+ and `python -B -m unittest` for the converter. Contributions with small synthetic log examples are welcome. Never paste real player logs into public issues.
+
+Independent community project. No affiliation with Mojang or Microsoft.

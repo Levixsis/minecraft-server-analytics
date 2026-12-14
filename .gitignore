@@ -1,0 +1,6 @@
+*.log
+*.gz
+*.csv
+!example.csv
+__pycache__/
+.env
