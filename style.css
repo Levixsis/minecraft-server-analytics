@@ -41,3 +41,8 @@ summary{cursor:pointer;color:var(--mint)}
 #error{color:#ffb493}
 @media(max-width:850px){#cards{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
 @media(max-width:600px){header,main>.line{align-items:flex-start;flex-direction:column}article{padding:14px}#cards,.charts{gap:9px}strong{font-size:26px}small{font-size:11px}button,select{padding:9px}h2{font-size:15px}.bars{height:140px}}
+aside{margin-top:16px;padding:20px 22px;background:#121b25;border:1px solid var(--line);border-radius:16px}
+aside strong{font-size:17px;letter-spacing:-.4px}
+aside p{margin:6px 0 12px;color:#c1cfdf}
+aside a{color:var(--mint);font-weight:600}
+aside small{display:block;margin-top:8px}

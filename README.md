@@ -6,6 +6,12 @@ Turn Minecraft Java server logs into a daily activity dashboard. See when the mo
 
 ![Dashboard with fictional player and tick data](preview.png)
 
+## Try the dashboard in one minute
+
+[Open the live demo](https://levixsis.github.io/minecraft-server-analytics/), choose **7 days** and find the busiest day by hours played. Then switch to **Peak online**. Did the same day have the most people online together?
+
+[Share feedback on GitHub](https://github.com/Levixsis/minecraft-server-analytics/issues/new?title=Dashboard+feedback+%E2%80%94+&body=Please+use+synthetic+examples+only.+This+report+is+public.+Omit+server+logs%2C+player+names%2C+IPs+and+private+files.%0A%0A-+Browser+and+device%0A-+What+I+tried+%28demo%2C+CSV+or+converter%29%0A-+What+I+expected%0A-+What+happened%0A-+One+thing+I+would+change%0A). Tell us where you got stuck or what you would change. Reports are public. Use the demo or invented examples and leave out real logs, player names and server addresses.
+
 ## Try it locally
 
 1. Download and extract the ZIP. Keep the files together and open `index.html` in a modern browser.
